@@ -88,6 +88,11 @@ dt{color:var(--kelir);font-weight:700}dd{margin:0}
 .zakidepan{height:clamp(150px,36vh,330px);aspect-ratio:120/200}.zakidepan svg{width:100%;height:100%;overflow:visible}
 .sapaan .balon{text-align:left;font:400 clamp(17px,2vw,21px)/1.45 Andika,sans-serif;padding:14px 20px;box-shadow:0 8px 24px #1d114755}.sapaan .balon b{display:block;color:#a02413;font:400 clamp(20px,2.6vw,27px)/1.15 "Lilita One",sans-serif;margin-bottom:4px}
 .menudepan{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.menudepan .utama{font-size:22px;padding:14px 34px}.menudepan .kedua{background:#1d0822d0}
+/* Layar pembuka: seluruh layar bisa diketuk */
+.pembuka{position:fixed;inset:0;z-index:60;border:0;border-radius:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px max(12vh,28px);cursor:pointer}
+.pembuka i{width:clamp(84px,18vh,124px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--kelir);color:#5a1430;border:6px solid #7a2342;animation:ajak 1.6s ease-in-out infinite}.pembuka i svg{width:60%;height:60%}
+.pembuka b{font:400 clamp(28px,5vw,42px)/1.1 "Lilita One",sans-serif;text-shadow:0 3px 0 #3a0f3f,0 0 12px #3a0f3f,0 0 22px #3a0f3f}.pembuka span{font-weight:700;font-size:clamp(15px,2vw,19px);background:#2a0d3fd9;border-radius:20px;padding:4px 16px}
+body:has(.pembuka) header,.beranda:has(.pembuka) :is(.sapaan,.menudepan){visibility:hidden}
 .papan{border:0;border-radius:24px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:linear-gradient(165deg,#fff 40%,#ffe3ae);color:var(--tinta);box-shadow:0 0 0 8px #7a2342,0 24px 60px #0009;color-scheme:light}
 .papan::backdrop{background:#170a2ecc}.papan h2{font-size:30px;color:#a02413;margin-bottom:10px}.papan p,.papan ol{margin:0 0 12px}.papan ol{padding-left:24px}
 
@@ -620,12 +625,12 @@ const pemandangan=()=>`<svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMax 
 <path d="M-20 540q240-70 480-20t460-30v240H-20z" fill="url(#b4)"/>${masjid(450,530,1.05,'#5a1c3a','#a4483f')}${rumah(235,545,.62,'#4a1a45','#7d2f55','#ffd27a')}${rumah(670,540,.66,'#4a1a45','#7d2f55','#ffd27a')}
 <path d="M-20 570q240-50 480-20t460-10v200H-20z" fill="url(#b5)"/><path d="M430 552q30 0 40 0 10 60 240 170H190q230-90 240-170z" fill="url(#b6)"/>${pohon(60,600,1.25,'#1c5a58','#2a1428')}${pohon(845,596,1.35,'#1c5a58','#2a1428')}</svg>`;
 const SAPAAN=`Selamat datang di ${NAMA}! Pengin tahu perjalanan Wali Songo seperti apa? Tekan di sini buat mulai!`;
-const beranda=()=>`<section class="beranda">${pemandangan()}
+const beranda=pembuka=>`<section class="beranda">${pemandangan()}
 <div class="gunungkiri" aria-hidden="true"><svg viewBox="-60 -155 120 195">${gunungan(0,0,1)}</svg></div><div class="gunungkanan" aria-hidden="true"><svg viewBox="-60 -155 120 195">${gunungan(0,0,1)}</svg></div>
 <div class="juduldepan"><h2 class="logo" aria-label="${NAMA}">${[...NAMA].map((h,i)=>`<span aria-hidden="true" style="--i:${i}">${h}</span>`).join('')}</h2><p>Jelajahi kisah Wali Songo bersama Zaki</p></div>
 <div class="sapaan"><div class="zakidepan">${zaki('senang')}</div><button class="balon" data-a="masuk"><b>Selamat datang di ${NAMA}!</b> Pengin tahu perjalanan Wali Songo seperti apa? Tekan di sini buat mulai!</button></div>
 <nav class="menudepan"><button class="utama" data-a="masuk">Mulai petualangan</button><button class="kedua" data-a="tentang" data-i="0">Tentang web</button><button class="kedua" data-a="tentang" data-i="1">Untuk siapa?</button></nav>
-<dialog class="papan" aria-labelledby="judulpapan"></dialog></section>`;
+<dialog class="papan" aria-labelledby="judulpapan"></dialog>${pembuka?'<button class="pembuka" data-a="buka"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><b>Ketuk untuk mulai</b><span>Nyalakan suaranya, Zaki mau menyapamu!</span></button>':''}</section>`;
 const TENTANG=[
  ['Tentang web',()=>`<p><b>${NAMA}</b> adalah gim petualangan untuk mengenal empat Wali Songo: Sunan Kalijaga, Sunan Muria, Sunan Kudus, dan Sunan Gunung Jati.</p><ol><li>Dengarkan kisahnya dan sentuh gambarnya.</li><li>Selesaikan misi di setiap pos.</li><li>Tulis janji baik dan kumpulkan lencana.</li></ol><p>Kisahnya disusun dari buku Sejarah Kebudayaan Islam MI kelas VI, Kementerian Agama RI.</p>`],
  ['Untuk siapa?',()=>`<p><b>Siswa kelas VI MI</b> yang sedang belajar Sejarah Kebudayaan Islam (SKI) semester genap. Kamu boleh bermain sendiri atau berdua dengan teman.</p><p><b>Bapak dan Ibu Guru</b> bisa membuka Pojok guru untuk melihat tujuan, bahan diskusi, dan proyek kelas. Satu pos dirancang sekitar 15 menit.</p>`]];
@@ -759,7 +764,7 @@ const tertutup=n=>{ const K=P().kisah, t=K.findIndex(k=>k.tebak), l=K.findIndex(
 const bersih=t=>(t||'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const kalimat=r=>`<p class="janji">${r.kalimat.map((t,j)=>t+(r.isian[j]?`<b>${r.isian[j].opsi[s.janji[j]]??'…'}</b>`:'')).join('')}</p>`;
 const LAYAR={
- beranda(){ isi={t:SAPAAN,k:''}; return beranda(); },
+ beranda(){ isi={t:SAPAAN,k:''}; return beranda(!mulaiKlik); },
  peta(){ const berikut=POS.findIndex(p=>p.siap&&!s.selesai.includes(p.id)), i=berikut<0?0:berikut, p=POS[i], t=simpanan[terakhir]?terakhir:Object.keys(simpanan)[0], ls=POS[t], tamat=berikut<0, ucap=tamat?'Masyaallah, keempat pos sudah selesai! Ambil sertifikatmu, yuk.':p.sapa;
   const status=q=>!q.siap?q.tempat+', segera hadir':simpanan[POS.indexOf(q)]?(s.selesai.includes(q.id)?'Sedang diulang, lanjutkan':'Belum tamat, lanjutkan'):s.selesai.includes(q.id)?'Selesai, main lagi':q.tempat;
   return `<div class="laut"><div class="peta">${petaSvg(diMana<0?(tamat?p:BERANGKAT):POS[diMana])}${POS.map((q,n)=>`<button class="pin ${n===i?'aktif':''} ${s.selesai.includes(q.id)?'selesai':''}" style="left:${(q.x-30)/7.5}%;top:${(q.y-20)/3}%" aria-label="${n+1}. ${q.nama}, ${status(q)}" ${q.siap?`data-a="mulai" data-i="${n}"`:'disabled'}>${n+1}</button>`).join('')}</div></div>`
@@ -819,6 +824,8 @@ const lengkung=(a,b)=>`M${a.x} ${a.y}Q${(a.x+b.x)/2} ${Math.min(a.y,b.y)-Math.ab
 const morfWajah=(a,b)=>{ const W=main.querySelectorAll('.mulutwajah'), set=u=>W.forEach(w=>w.setAttribute('d',senyum(u))); if(tenang.matches) return set(b); let x=a,v=0; (function putar(){ if(!W[0]?.isConnected) return; v+=(b-x)*.12; v*=.78; x+=v; if(Math.abs(b-x)+Math.abs(v)<.01) return set(b); set(x); requestAnimationFrame(putar); })(); };
 
 /* ===== Menggambar layar dan gerak masuknya ===== */
+/* Zaki berjalan masuk ke beranda, lalu balon dan menunya muncul */
+const sambut=(ms,tunda=0)=>{ const z=main.querySelector('.zakidepan'); melangkah(z,ms); gerak(z,[{transform:'translateX(-70vw)'},{transform:'none'}],{duration:ms,easing:'cubic-bezier(.3,.5,.6,1)'}); gerak(main.querySelector('.sapaan .balon'),[{transform:'scale(0)',opacity:0},{transform:'none',opacity:1}],{delay:ms-50}); masuk(main.querySelectorAll('.menudepan button'),{delay:tunda}); };
 let lalu='', mulaiKlik=false;
 function gambar(diamkan){
  const kotak=new Map([...main.querySelectorAll('.kartu')].map(k=>[k.dataset.i,k.getBoundingClientRect()]));
@@ -831,7 +838,7 @@ function gambar(diamkan){
  document.getElementById('btnGuru').hidden=s.layar==='guru'; document.getElementById('btnPeta').hidden=['guru','peta','beranda'].includes(s.layar);
  if(s.layar==='kisah'){ kini=-1; periksaBagian(true); }
  else { gerak(main.querySelector('.bicara>svg'),[{transform:'scale(.7,.5)'},{transform:'none'}]); gerak(main.querySelector('.balon'),[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{delay:60}); }
- if(baru) ({beranda(){ const z=main.querySelector('.zakidepan'), b=main.querySelector('.sapaan .balon'); main.querySelectorAll('.logo span').forEach((e,i)=>gerak(e,[{transform:'translateY(-90px) rotate(-20deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],{delay:150+i*70})); masuk(main.querySelectorAll('.menudepan button'),{delay:900}); melangkah(z,1900); gerak(z,[{transform:'translateX(-70vw)'},{transform:'none'}],{duration:1900,easing:'cubic-bezier(.3,.5,.6,1)'}); gerak(b,[{transform:'scale(0)',opacity:0},{transform:'none',opacity:1}],{delay:1850}); },peta(){ masuk(main.querySelectorAll('.pin')); masuk(main.querySelectorAll('.wali'),{delay:200}); },tokoh(){ masuk(main.querySelectorAll('.sifat b'),{delay:500}); main.querySelectorAll('.bendawali').forEach((e,i)=>gerak(e,[{scale:0},{scale:1}],{delay:350+i*90})); },misi(){ masuk(main.querySelectorAll('.slot,.dek .kartu,.suasana,.pilihan button,.singgah')); },alasan(){ masuk(main.querySelectorAll('.pilihan button')); },refleksi(){ masuk(main.querySelectorAll('.keping button')); }})[s.layar]?.();
+ if(baru) ({beranda(){ main.querySelectorAll('.logo span').forEach((e,i)=>gerak(e,[{transform:'translateY(-90px) rotate(-20deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],{delay:150+i*70})); if(!main.querySelector('.pembuka')) sambut(1900,900); },peta(){ masuk(main.querySelectorAll('.pin')); masuk(main.querySelectorAll('.wali'),{delay:200}); },tokoh(){ masuk(main.querySelectorAll('.sifat b'),{delay:500}); main.querySelectorAll('.bendawali').forEach((e,i)=>gerak(e,[{scale:0},{scale:1}],{delay:350+i*90})); },misi(){ masuk(main.querySelectorAll('.slot,.dek .kartu,.suasana,.pilihan button,.singgah')); },alasan(){ masuk(main.querySelectorAll('.pilihan button')); },refleksi(){ masuk(main.querySelectorAll('.keping button')); }})[s.layar]?.();
  else if(s.layar==='misi') main.querySelectorAll('.kartu').forEach(k=>pindah(k,kotak.get(k.dataset.i)));
  if(s.layar!=='kisah') cekUlang(isi.t);
  if(!diamkan&&mulaiKlik){ if(isi.t) bicara(isi.t,isi.k); else if(s.layar!=='kisah') diam(); }
@@ -868,6 +875,8 @@ const pasang=(i,n)=>{ const l=s.susun.indexOf(i); if(l>=0&&s.kunci[l]) return; i
 const kotakKartu=i=>{ const e=main.querySelector(`.wali[data-i="${i}"] .mini`), r=e?.getBoundingClientRect(); if(r&&r.top<innerHeight-60&&r.bottom>60) return r; const p=main.querySelector(`.pin[data-i="${i}"]`)?.getBoundingClientRect(); if(p) p.bulat=true; return p; };
 const lanjutkanSafar=i=>{ const d=simpanan[i]; tirai(()=>{ ke(d.layar,{...AWAL,...d}); if(d.layar==='kisah'){ s.adeganPulih=d.adegan; pulihKisah(); } }); };
 const AKSI={
+ /* Browser baru mengizinkan suara sesudah ketukan pertama, jadi sapaan diputar langsung di sini */
+ buka(i,el){ el.remove(); bicara(isi.t,isi.k); sambut(1100,300); main.querySelector('.menudepan .utama').focus({preventScroll:true}); },
  ulang(){ s.layar==='kisah'?bunyikan():bicara(isi.t,isi.k); },
  peta(){ ke('peta'); },
  kembali(){ ke(s.dari||'peta'); if(s.layar==='kisah') pulihKisah(); },
@@ -920,7 +929,7 @@ const pulihKisah=()=>{ const e=main.querySelector(`.bagian[data-n="${s.adeganPul
 /* Misi beres: gunungan terbuka, blencong menyala, wayang dan penonton bergerak */
 const nyalakan=()=>{ const g=main.querySelector('.panggung'); if(!g) return; g.querySelectorAll('.pintu').forEach((p,i)=>{ const x=(i?1:-1)*105; p.style.transform=`translateX(${x}%)`; gerak(p,[{transform:'none'},{transform:`translateX(${x}%)`}],{duration:1500,easing:'cubic-bezier(.6,0,.2,1)',delay:350}); }); gerak(g.querySelector('.kelirnyala'),[{opacity:.12},{opacity:.12,offset:.5},{opacity:1,offset:.56},{opacity:.4,offset:.6},{opacity:1}],{duration:2200,easing:'linear'}); setTimeout(()=>{ if(!g.isConnected) return; g.querySelector('.penonton').classList.add('sorak'); percikDi(g,34); nada(440,587,698); },tenang.matches?0:1500); };
 
-document.addEventListener('click',e=>{ if(langkahPeta){ langkahPeta.cepat=true; return; } const b=e.target.closest('[data-a]'); if(!b||b.disabled||sibuk) return; mulaiKlik=true; const i=b.dataset.i==null?undefined:+b.dataset.i; if(!['kartu','periksa','jawab','lencana','ulang','sentuh','tebak','lagi','tradisi','makna','keputusan','singgah','benda'].includes(b.dataset.a)) nada(392); AKSI[b.dataset.a](i,b); });
+document.addEventListener('click',e=>{ if(langkahPeta){ langkahPeta.cepat=true; return; } const b=e.target.closest('[data-a]'); if(!b||b.disabled||sibuk) return; mulaiKlik=true; const i=b.dataset.i==null?undefined:+b.dataset.i; if(!['buka','kartu','periksa','jawab','lencana','ulang','sentuh','tebak','lagi','tradisi','makna','keputusan','singgah','benda'].includes(b.dataset.a)) nada(392); AKSI[b.dataset.a](i,b); });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.sentuh')){ e.preventDefault(); mulaiKlik=true; AKSI.sentuh(+e.target.dataset.i,e.target); } });
 document.addEventListener('dragstart',e=>{ const k=e.target.closest?.('.kartu'); if(k) e.dataTransfer.setData('text/plain',k.dataset.i); });
 document.addEventListener('dragover',e=>{ const t=e.target.closest('.slot'); main.querySelectorAll('.tuju').forEach(x=>x!==t&&x.classList.remove('tuju')); if(t){ e.preventDefault(); t.classList.add('tuju'); } });
